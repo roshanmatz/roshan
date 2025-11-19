@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY CART</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> <!-- For cart icon -->
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .header i {
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        .cart-items {
+            padding: 20px;
+        }
+        .item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            transition: background 0.3s ease;
+        }
+        .item:hover {
+            background: #f8f9fa;
+        }
+        .item:last-child {
+            border-bottom: none;
+        }
+        .item-icon {
+            width: 40px; /* Made smaller */
+            height: 40px; /* Made smaller */
+            object-fit: cover; /* Ensures image fits nicely */
+            border-radius: 5px; /* Slight rounding for aesthetics */
+            margin-right: 20px;
+        }
+        .item-details {
+            flex: 1;
+        }
+        .item-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin: 0;
+        }
+        .item-price {
+            color: #28a745;
+            font-weight: 600;
+            margin: 5px 0;
+        }
+        .item-status {
+            font-size: 0.9em;
+            color: #6c757d;
+            margin: 0;
+        }
+        .item-total {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #dee2e6;
+        }
+        .footer a {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #007bff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        .footer a:hover {
+            background: #0056b3;
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 50px;
+            color: #6c757d;
+        }
+        .empty-cart i {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-shopping-cart"></i> MY CART</h1>
+        </div>
+        <div class="cart-items">
+            {% if r %}
+                {% for i in r %}
+                <!-- inside your loop for each booking item -->
+                <div class="item" id="booking-{{ i.id }}">
+                    <img class="item-icon" src="{{ i.cam_img1.url }}" alt="{{ i.cam_name }}"> <!--fix this -->
+                    <div class="item-details">
+                        <p class="item-name">{{ i.cam_name }}</p>
+                        <p class="item-price"></p>
+                        <p class="item-status">Status: {{ i.status }}</p>
+
+                        {% if i.cancellation_requested %}
+                            <p>Cancellation Requested: Yes</p>
+                            {% if i.cancellation_status == 'approved' %}
+                                <span style="color: green; font-weight: bold;">Status: Cancelled</span>
+                            {% elif i.cancellation_status == 'not approved' %}
+                                <span style="color: red; font-weight: bold;">Cancellation Not Approved</span>
+                            {% else %}
+                                <span style="color: orange; font-weight: bold;">Waiting for Admin Approval</span>
+                            {% endif %}
+                        {% else %}
+                            <form method="post" action="{% url 'request_cancel' i.id %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger" style="margin-left:14px;">Cancel</button>
+                            </form> 
+                        {% endif %}
+                    </div>
+
+                    <div class="item-total">
+                        Total: ₹{{ i.total }}
+                    </div>
+                </div>
+
+                {% endfor %}
+            {% else %}
+                <div class="empty-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <p>Your cart is empty.</p>
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="footer">
+            <a href="shop">Back to Shop</a>
+        </div>
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>All Cameras - Admin</title>
+  <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+  <style>
+    td, th { text-align: center; vertical-align: middle; }
+    img.thumb { height: 55px; width: auto; border-radius: 6px; }
+    .stars { font-size: 1.2rem; }
+  </style>
+</head>
+<body>
+<div class="container mt-5">
+  <h2 class="mb-4">All Cameras - Admin View</h2>
+  <table class="table table-bordered table-hover">
+    <thead class="table-success">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Price (₹)</th>
+        <th>Image 1</th>
+        <th>Image 2</th>
+        <th>Image 3</th>
+        <th>Rating</th>
+        <th>Reviews</th>
+        <th>Update</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for cam in cameras %}
+      <tr>
+        <td>{{ cam.id }}</td>
+        <td>{{ cam.cam_name }}</td>
+        <td>{{ cam.cam_price }}</td>
+        <td>
+          {% if cam.cam_img1 %}
+            <img src="{{ cam.cam_img1.url }}" class="thumb">
+          {% else %}
+            <span>–</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if cam.cam_img2 %}
+            <img src="{{ cam.cam_img2.url }}" class="thumb">
+          {% else %}
+            <span>–</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if cam.cam_img3 %}
+            <img src="{{ cam.cam_img3.url }}" class="thumb">
+          {% else %}
+            <span>–</span>
+          {% endif %}
+        </td>
+        <td>
+          <span class="stars">
+          {% for star in "12345"|make_list %}
+            {% if forloop.counter <= cam.rating|floatformat:0 %}
+              <span style="color:#FFC107;">&#9733;</span>
+            {% else %}
+              <span style="color:#bbb;">&#9733;</span>
+            {% endif %}
+          {% endfor %}
+          </span>
+          <br>
+          {{ cam.rating|floatformat:1 }} / 5
+        </td>
+        <td>{{ cam.reviews }}</td>
+        <td>
+<a href="{}" class="btn btn-sm btn-primary">Update</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="9">No cameras found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

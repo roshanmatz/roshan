@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Camera Rental Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      background: linear-gradient(120deg, #e6f0e8 60%, #f9fef8 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Bubbles */
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.18;
+      z-index: 0;
+      filter: blur(1.2px);
+      animation: float 11s infinite ease-inw-out alternate;
+    }
+    .bubble1 {
+      width: 130px;
+      height: 130px;
+      left: 8vw;
+      top: 9vh;
+      background: #145a2d;
+    }
+    .bubble2 {
+      width: 70px;
+      height: 70px;
+      right: 15vw;
+      top: 15vh;
+      background: #1e8c43;
+    }
+    .bubble3 {
+      width: 110px;
+      height: 110px;
+      left: 19vw;
+      bottom: 12vh;
+      background: #145a2d;
+    }
+    .bubble4 {
+      width: 90px;
+      height: 90px;
+      right: 7vw;
+      bottom: 19vh;
+      background: #1e8c43;
+    }
+    .bubble5 {
+      width: 62px;
+      height: 62px;
+      left: 41vw;
+      top: 35vh;
+      background: #0f3a1a;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0);
+      }
+      100% {
+        transform: translateY(36px);
+      }
+    }
+    /* Camera Doodle SVG styling */
+    .doodle-cam {
+      position: absolute;
+      z-index: 0;
+      opacity: 0.3;
+    }
+    .cam1 {
+      top: 15vh;
+      left: 51vw;
+      width: 58px;
+    }
+    .cam2 {
+      bottom: 17vh;
+      left: 23vw;
+      width: 46px;
+    }
+    .cam3 {
+      top: 10vh;
+      right: 12vw;
+      width: 64px;
+      transform: rotate(-14deg);
+    }
+    .cam4 {
+      top: 35vh;
+      right: 20vw;
+      width: 44px;
+      transform: rotate(12deg);
+    }
+    .cam5 {
+      bottom: 6vh;
+      right: 7vw;
+      width: 64px;
+    }
+
+    /* Dashboard container */
+    .dashboard-container {
+      position: relative;
+      z-index: 2;
+      max-width: 380px;
+      margin: 90px auto;
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 4px 36px rgba(20, 90, 45, 0.24);
+      padding: 50px 30px 38px 30px;
+      text-align: center;
+    }
+    .welcome {
+      font-size: 2rem;
+      color: #145a2d;
+      font-weight: 700;
+      margin-bottom: 40px;
+      letter-spacing: 1px;
+    }
+    .links {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      gap: 30px;
+    }
+    .dash-link {
+      display: inline-block;
+      color: #fff;
+      background: linear-gradient(135deg, #145a2d, #1e8c43);
+      box-shadow: 0 2px 12px rgba(20, 90, 45, 0.45);
+      padding: 13px 26px;
+      border-radius: 32px;
+      font-size: 1.09rem;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.14s;
+    }
+    .dash-link:hover {
+      background: linear-gradient(135deg, #0e3f1f, #157330);
+      transform: translateY(-3px) scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <!-- Colorful Dark Green Bubbles -->
+  <div class="bubble bubble1"></div>
+  <div class="bubble bubble2"></div>
+  <div class="bubble bubble3"></div>
+  <div class="bubble bubble4"></div>
+  <div class="bubble bubble5"></div>
+
+  <!-- Camera 2D Doodles -->
+  <svg class="doodle-cam cam1" viewBox="0 0 60 48" fill="none" stroke="#145a2d" stroke-width="2">
+    <rect x="4" y="15" width="50" height="29" rx="4" fill="#fff" />
+    <rect x="16" y="6" width="17" height="13" rx="6" fill="#1e8c43" />
+    <circle cx="29" cy="29" r="10" fill="#0f3a1a" stroke="#222" />
+    <circle cx="29" cy="29" r="6" fill="#fff" stroke="#222" />
+    <rect x="47" y="21" width="6" height="4" rx="2" fill="#1e8c43" />
+  </svg>
+  <svg class="doodle-cam cam2" viewBox="0 0 60 48" fill="none" stroke="#1e8c43" stroke-width="2">
+    <rect x="4" y="15" width="50" height="29" rx="4" fill="#fff" />
+    <rect x="16" y="6" width="17" height="13" rx="6" fill="#145a2d" />
+    <circle cx="29" cy="29" r="10" fill="#b5e3e1" stroke="#222" />
+    <circle cx="29" cy="29" r="6" fill="#fff" stroke="#222" />
+    <rect x="47" y="21" width="6" height="4" rx="2" fill="#0f3a1a" />
+  </svg>
+  <svg class="doodle-cam cam3" viewBox="0 0 60 48" fill="none" stroke="#0f3a1a" stroke-width="2">
+    <rect x="4" y="15" width="50" height="29" rx="4" fill="#fff" />
+    <rect x="16" y="6" width="17" height="13" rx="6" fill="#1e8c43" />
+    <circle cx="29" cy="29" r="10" fill="#145a2d" stroke="#222" />
+    <circle cx="29" cy="29" r="6" fill="#fff" stroke="#222" />
+    <rect x="47" y="21" width="6" height="4" rx="2" fill="#b5e3e1" />
+  </svg>
+  <svg class="doodle-cam cam4" viewBox="0 0 60 48" fill="none" stroke="#1e8c43" stroke-width="2">
+    <rect x="4" y="15" width="50" height="29" rx="4" fill="#b5e3e1" />
+    <rect x="16" y="6" width="17" height="13" rx="6" fill="#145a2d" />
+    <circle cx="29" cy="29" r="10" fill="#b5e3e1" stroke="#222" />
+    <circle cx="29" cy="29" r="6" fill="#fff" stroke="#222" />
+    <rect x="47" y="21" width="6" height="4" rx="2" fill="#0f3a1a" />
+  </svg>
+  <svg class="doodle-cam cam5" viewBox="0 0 60 48" fill="none" stroke="#0f3a1a" stroke-width="2">
+    <rect x="4" y="15" width="50" height="29" rx="4" fill="#fff" />
+    <rect x="16" y="6" width="17" height="13" rx="6" fill="#1e8c43" />
+    <circle cx="29" cy="29" r="10" fill="#145a2d" stroke="#222" />
+    <circle cx="29" cy="29" r="6" fill="#fff" stroke="#222" />
+    <rect x="47" y="21" width="6" height="4" rx="2" fill="#b5e3e1" />
+  </svg>
+
+  <!-- Dashboard Card -->
+  <div class="dashboard-container">
+    <div class="welcome">Welcome</div>
+    <nav class="links">
+      <a class="dash-link" href="/shop">Shop</a>
+      <a class="dash-link" href="/cart">Cart</a>
+      <a class="dash-link" href="/logout">Logout</a>
+    </nav>
+  </div>
+</body>
+</html>

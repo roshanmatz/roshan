@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Users</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> <!-- For icons -->
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #004d00; /* Dark green background */
+            color: #ffffff; /* White text */
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff; /* White background for container */
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: #006400; /* Dark green header */
+            color: #ffffff; /* White text */
+            padding: 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .header i {
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .users-table th {
+            background: #006400; /* Dark green header */
+            color: #ffffff; /* White text */
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .users-table td {
+            padding: 15px;
+            border-bottom: 1px solid #cccccc; /* Light border */
+            color: #000000; /* Black text for readability */
+        }
+        .users-table tr:nth-child(even) {
+            background: #f0f0f0; /* Light gray for alternating rows */
+        }
+        .users-table tr:hover {
+            background: #e0f7e0; /* Light green on hover */
+            transition: background 0.3s ease;
+        }
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: #006400; /* Dark green avatar */
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff; /* White icon */
+            font-size: 1.2em;
+            margin-right: 10px;
+        }
+        .user-name {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #000000; /* Black for name */
+        }
+        .user-contact {
+            font-size: 0.9em;
+            color: #333333; /* Dark gray for contact info */
+        }
+        .empty-users {
+            text-align: center;
+            padding: 50px;
+            color: #666666; /* Gray text */
+        }
+        .empty-users i {
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: #006400; /* Dark green icon */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-users"></i> Registered Users</h1>
+        </div>
+        <table class="users-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Username</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if r %}
+                    {% for i in r %}
+                    <tr>
+                        <td>
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span class="user-name">{{ i.name }}</span>
+                        </td>
+                        <td class="user-contact">{{ i.phone }}</td>
+                        <td class="user-contact">{{ i.email }}</td>
+                        <td class="user-contact">@{{ i.username }}</td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="4">
+                            <div class="empty-users">
+                                <i class="fas fa-users"></i>
+                                <p>No registered users yet.</p>
+                            </div>
+                        </td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

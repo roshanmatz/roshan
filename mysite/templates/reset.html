@@ -1,0 +1,114 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Title</title>-->
+<!--</head>-->
+<!--<body>-->
+<!--<form action="" method="post">-->
+<!--    {% csrf_token %}-->
+<!--<h1>Reset password</h1>-->
+<!--New password:-->
+<!--<input type="text" name="newpassword"><br>-->
+<!--confirm password:-->
+<!--<input type="text" name="cpassword"><br>-->
+<!--<button type="submit">set new password</button>-->
+<!--</form>-->
+<!--</body>-->
+<!--</html>-->
+<!DOCTYPE html>
+<html lang="zxx">
+{% load static %}
+<head>
+    <title>Poly Clinic Medical Category Bootstrap Responsive website Template | Contact :: w3layouts</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="keywords" content="Poly Clinic Responsive web template, Bootstrap Web Templates, Flat Web Templates, Android Compatible web template,
+	SmartPhone Compatible web template, free WebDesigns for Nokia, Samsung, LG, Sony Ericsson, Motorola web design" />
+    <script>
+        addEventListener("load", function () {
+            setTimeout(hideURLbar, 0);
+        }, false);
+
+        function hideURLbar() {
+            window.scrollTo(0, 1);
+        }
+    </script>
+    <!-- Custom Theme files -->
+     <link href="{% static 'index/css/bootstrap.css' %}" type="text/css" rel="stylesheet" media="all">
+    <link href="{% static 'index/css/style2lab.css' %}" type="text/css" rel="stylesheet" media="all">
+
+    <link rel="stylesheet" href="{% static 'chpassword/css/style1.css' %}" type="text/css" media="all" />
+
+
+    <!-- font-awesome icons -->
+    <link href="css/fontawesome-all.min.css" rel="stylesheet">
+    <!-- //Custom Theme files -->
+    <!-- online-fonts -->
+    <link href="//fonts.googleapis.com/css?family=Lato:100,100i,300,300i,400,400i,700,700i,900,900i" rel="stylesheet">
+</head>
+
+<body>
+<br>
+<form action="/"  method="post">
+    {% csrf_token %}
+    <input type="submit" value="Back">
+</form>
+
+	<div class="container-agille">
+		<div class="formBox level-login">
+                <h1>
+		Reset Password
+	</h1>
+			<div class="box loginBox">
+				<h3>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Reset Password</h3>
+				<form class="form" action="" method="post">
+					 {% csrf_token %}
+					<div class="f_row-2">
+						<input type="text" name="newpassword" class="input-field" placeholder="New Password"  required>
+					</div>
+					<div class="f_row-2 last">
+						<input type="text" name="cpassword" placeholder="confirm Password"  class="input-field" required>
+					</div>
+					<input class="submit-w3" type="submit" class="btn btn-defeault btn-send"  value="Set New Password">
+				</form>
+			</div>
+
+<!--      <h2>CHANGE PASSWORD</h2>-->
+<!--	<div class="w3layoutscontaineragileits">-->
+<!--		<form action="chpass" method="post">-->
+<!--			 {% csrf_token %}-->
+<!--			<input type="text" Name="n" placeholder="USERNAME" required="">-->
+<!--			<input type="password" Name="n1" placeholder="OLD PASSWORD" required="">-->
+<!--			<input type="password" Name="n2" placeholder=" NEW PASSWORD" required="">-->
+
+
+<!--			<div class="aitssendbuttonw3ls">-->
+<!--              <div class='submit w3-agile'>-->
+
+<!--					<button onclick="change()" class="btn-btn-light" >submit</button>-->
+<!--				<script>-->
+<!--				   function change() {-->
+<!--				   alert("sucess");-->
+<!--				   }-->
+<!--                </script>-->
+
+
+<!--				  </div>-->
+
+<!--				<div class="clear"></div>-->
+<!--			</div>-->
+<!--		</form>-->
+<!--	</div>-->
+
+<script>
+						 function myFunction() {
+								  alert("success").then(response => {
+									window.location.href = 'laboratary.html';
+								  })
+								}
+</script>
+        </div>
+    </div>
+</body>
+</html>

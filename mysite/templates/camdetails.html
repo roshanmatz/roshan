@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>{{ r.cam_name }} - Camera Rental</title>
+  <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+  <link href="{% static 'css/tiny-slider.css' %}" rel="stylesheet" />
+  <link href="{% static 'css/style.css' %}" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #f5f8f6;
+      font-family: 'Poppins', sans-serif;
+    }
+    .product-container {
+      max-width: 1200px;
+      margin: 36px auto 0 auto;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      padding: 20px 40px;
+    }
+    .product-header {
+      background-color: #2d4d42;
+      color: white;
+      padding: 18px 28px;
+      border-radius: 15px 15px 0 0;
+      margin-bottom: 16px;
+      font-size: 2.4rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    .product-body {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 38px;
+    }
+    .left-col {
+      flex: 1 1 60%;
+      display: flex;
+      flex-direction: column;
+      min-width: 340px;
+      max-width: 640px;
+    }
+    .carousel-inner img {
+      height: 420px !important;
+      object-fit: cover;
+    }
+    .ratings {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 16px 0 12px 0;
+    }
+    .product-desc {
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: #555;
+      margin-top: 5px;
+    }
+    .info-box {
+      background: #f4f7f7;
+      padding: 16px 22px;
+      border-radius: 8px;
+      border: 1px solid #e3e8e8;
+      margin:18px 0;
+    }
+    .info-box ul {
+      list-style-type: disc;
+      margin-left: 18px;
+      margin-bottom: 0;
+      padding-left: 0;
+      font-size: 1rem;
+    }
+    .btn-back {
+      background-color: #2d4d42;
+      color: #fff;
+      padding: 10px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 15px;
+      width:140px;
+      text-align:center;
+      font-size:1.1rem;
+    }
+    .btn-back:hover {
+      background-color: #1f352e;
+      color: #fff;
+    }
+    .booking-panel {
+      flex: 1 1 35%;
+      background: #f9f9f9;
+      padding: 24px;
+      border-radius: 10px;
+      min-width: 300px;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+      align-items: center;
+      align-self: flex-start;
+      display: flex;
+      flex-direction: column;
+    }
+    .booking-label {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #2d4d42;
+    }
+    .form-control {
+      margin-top: 10px;
+      padding: 10px;
+      font-size: 1rem;
+    }
+    .total-price {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #2d4d42;
+      margin-top: 20px;
+    }
+    .book-now {
+      background: linear-gradient(90deg, #4CAF50, #81C784);
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 50px;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      margin-top: 20px;
+      width: 100%;
+      text-align: center;
+    }
+    .book-now:hover {
+      background: linear-gradient(90deg, #45a049, #66BB6A);
+      transform: scale(1.04);
+    }
+    @media (max-width: 900px) {
+      .product-body { flex-direction: column; }
+      .booking-panel { align-self: stretch; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="product-container">
+    <div class="product-header">
+      {{ r.cam_name }}
+      <input type="hidden" id="c_name" value="{{ r.cam_name }}">
+    </div>
+    <div class="product-body">
+      <!-- LEFT COLUMN: IMAGE, RATING, INFO, BACK -->
+      <div class="left-col">
+        <div id="cameraCarousel" class="carousel slide mb-3" data-bs-ride="carousel" style="max-width:500px;">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="{{ r.cam_img1.url }}" alt="Camera Image 1" class="d-block w-100" style="object-fit:cover;">
+            </div>
+            {% if r.cam_img2 %}
+            <div class="carousel-item">
+              <img src="{{ r.cam_img2.url }}" alt="Camera Image 2" class="d-block w-100" style="object-fit:cover;">
+            </div>
+            {% endif %}
+            {% if r.cam_img3 %}
+            <div class="carousel-item">
+              <img src="{{ r.cam_img3.url }}" alt="Camera Image 3" class="d-block w-100" style="object-fit:cover;">
+            </div>
+            {% endif %}
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#cameraCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#cameraCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+        <!-- Star rating -->
+       
+        <div class="product-desc">{{ r.cam_para }}</div>
+       
+        <a href="javascript:history.back()" class="btn-back">Back</a>
+      </div>
+      <!-- RIGHT COLUMN: BOOKING PANEL -->
+    <div class="booking-panel">
+  <h3 class="booking-label">Book Your Camera Rental</h3>
+  <p>Select your rental dates below. Daily rate: ₹{{ r.cam_price }}</p>
+  <input type="hidden" id="price" value="{{ r.cam_price }}" />
+  <input type="text" id="checkin-date" placeholder="Start Date" class="form-control mt-2" />
+  <input type="text" id="checkout-date" placeholder="End Date" class="form-control mt-2" />
+  <div id="error-message" class="text-danger mt-2" style="display: none;"></div>
+  <div class="total-price mt-3">Total: 0</div>
+  <input type="hidden" id="total" class="form-control mt-2 d-none" />
+  <button class="book-now" onclick="bookNow()">Book Now</button>
+
+  <!-- RATING BELOW THE BUTTON -->
+ <div class="ratings mt-3 mb-2" style="text-align: center;">
+  {% for star in "12345"|make_list %}
+    {% if forloop.counter <= r.rating %}
+      <span style="color: #FFC107;">&#9733;</span>
+    {% else %}
+      <span style="color: #bdbdbd;">&#9733;</span>
+    {% endif %}
+  {% endfor %}
+  <span style="font-weight:600; margin-left:8px;">{{ r.rating|floatformat:1 }} / 5</span>
+</div>
+
+  <!-- WARRANTY & RETURNS BELOW RATING -->
+  <div class="info-box mt-2" style="width:100%;background:#edf6f4;">
+    <h5 style="font-size:1.02rem;">Warranty & Returns</h5>
+    <ul style="margin-bottom:0;">
+      <li></li>
+      <li>Any risk taken is your own responsibility.</li>
+      <li>Free shipping on orders over ₹1000</li>
+    </ul>
+  </div>
+</div>
+
+ 
+
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const checkinPicker = flatpickr("#checkin-date", {
+      dateFormat: "Y-m-d",
+      minDate: "today",
+      onChange: function (selectedDates) {
+        if (selectedDates.length > 0) {
+          const checkinDate = selectedDates[0];
+          checkoutPicker.set("minDate", checkinDate);
+        }
+        calculateTotal();
+      },
+    });
+    const checkoutPicker = flatpickr("#checkout-date", {
+      dateFormat: "Y-m-d",
+      minDate: "today",
+      onChange: function () {
+        calculateTotal();
+      },
+    });
+    function calculateTotal() {
+      const checkinInput = document.getElementById("checkin-date").value;
+      const checkoutInput = document.getElementById("checkout-date").value;
+      const price = Number(document.getElementById("price").value);
+      if (checkinInput && checkoutInput) {
+        const checkinDate = new Date(checkinInput + "T00:00:00");
+        const checkoutDate = new Date(checkoutInput + "T00:00:00");
+        if (checkoutDate > checkinDate) {
+          const days = (checkoutDate - checkinDate) / (1000 * 60 * 60 * 24);
+          const total = days * price;
+          document.querySelector(".total-price").textContent = `Total: ₹${total}`;
+          document.getElementById("error-message").style.display = "none";
+          document.getElementById("total").value = total;
+        } else {
+          document.querySelector(".total-price").textContent = "Total: ₹ 0";
+          document.getElementById("error-message").style.display = "block";
+          document.getElementById("error-message").textContent =
+            "End date must be after start date.";
+        }
+      }
+    }
+    function bookNow() {
+      const startDate = document.getElementById("checkin-date").value;
+      const endDate = document.getElementById("checkout-date").value;
+      const total = document.getElementById("total").value;
+      const c_name = document.getElementById("c_name").value;
+      if (!startDate || !endDate) {
+        alert("Please select both start and end dates.");
+        return;
+      }
+      const button = document.querySelector(".book-now");
+      const originalText = button.innerHTML;
+      button.innerHTML = "✔️ Booked!";
+      button.disabled = true;
+      button.style.opacity = "0.8";
+      setTimeout(() => {
+        button.innerHTML = originalText;
+        button.disabled = false;
+        button.style.opacity = "1";
+        window.location.href = `/checkout/${total}/${c_name}`;
+      }, 1500);
+    }
+  </script>
+</body>
+</html>

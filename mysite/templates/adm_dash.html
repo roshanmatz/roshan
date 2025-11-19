@@ -1,0 +1,173 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camo</title>
+  <link rel="shortcut icon" type="image/png" href="{% static 'images/logo.jpg' %}" />
+  <!-- Added Bootstrap CSS for table styling -->
+  <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/styles.min.css' %}" />
+  <style>
+    /* Custom White and Dark Green Theme */
+    body {
+      background-color: #ffffff; /* White background */
+      color: #004d00; /* Dark green text */
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+    .header {
+      background-color: #004d00; /* Dark green header */
+      color: #ffffff;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .header .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .header .logo img {
+      height: 40px;
+      margin-right: 10px;
+    }
+    .horizontal-nav {
+      background-color: #f8f9fa; /* Light background for nav */
+      border-bottom: 1px solid #004d00;
+      padding: 0.5rem 1rem;
+    }
+    .horizontal-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .horizontal-nav li {
+      margin: 0 1rem;
+    }
+    .horizontal-nav a {
+      color: #004d00;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+    .horizontal-nav a:hover {
+      background-color: #004d00;
+      color: #ffffff;
+    }
+    .main-content {
+      padding: 2rem;
+      /* Removed flex centering to allow table to display normally */
+    }
+    .img-fluid {
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 77, 0, 0.1);
+      margin-bottom: 1rem;
+      max-width: 100%;
+      height: auto;
+    }
+    .footer {
+      background-color: #004d00;
+      color: #ffffff;
+      text-align: center;
+      padding: 1rem;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .horizontal-nav ul {
+        flex-direction: column;
+        align-items: center;
+      }
+      .horizontal-nav li {
+        margin: 0.5rem 0;
+      }
+      .main-content {
+        padding: 1rem;
+      }
+    }
+    /* Table-specific styles */
+    td, th { text-align: center; vertical-align: middle; }
+    img.thumb { height: 55px; width: auto; border-radius: 6px; }
+    .stars { font-size: 1.2rem; }
+  </style>
+</head>
+
+<body>
+  <!-- Header with Logo -->
+  <header class="header">
+    <div class="logo">
+      <img src="{% static 'images/logo.jpg' %}" alt="Logo">
+      Camo
+    </div>
+    <div>
+      <!-- Optional: Add user profile or other elements here -->
+      <img src="./assets/images/profile/user-1.jpg" alt="User" width="35" height="35" class="rounded-circle">
+    </div>
+  </header>
+
+  <!-- Horizontal Navigation (Converted from Sidebar Items) -->
+  <nav class="horizontal-nav">
+    <ul>
+      <li><a href="/">Dashboard</a></li>
+      <li><a href="admin_camera_list">Camera Details</a></li>
+      <li><a href="newcam">Add Camera</a></li>
+      <li><a href="usdet">User Details</a></li>
+      <li><a href="bookingdets">User Bookings</a></li>
+      <li><a href="userupdate">Update User</a></li>
+      <li><a href="contact">Contact Us</a></li>
+      <li><a href="#">Portfolio</a></li>
+      <li><a href="admin_camera_list">Pricing</a></li>
+      <li><a href="shop">Shop</a></li>
+      <li><a href="logout">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+   <div class="main-content">
+  <div class="container text-center">
+    <h2 class="mb-4">Featured Cameras</h2>
+
+    <div class="row">
+      <div class="col-md-4">
+        <img src="{% static 'images/pic1.webp' %}" class="img-fluid" alt="Camera 1">
+      </div>
+
+      <div class="col-md-4">
+        <img src="{% static 'images/pic2.jpg' %}" class="img-fluid" alt="Camera 2">
+      </div>
+
+      <div class="col-md-4">
+        <img src="{% static 'images/pic3.avif' %}" class="img-fluid" alt="Camera 3">
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p class="mb-0">Design and Developed by <a href="#" class="pe-1 text-white text-decoration-underline">Roshan</a> </a></p>
+  </footer>
+
+  <script src="{% static 'assets/libs/jquery/dist/jquery.min.js' %}"></script>
+  <script src="{% static 'assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'assets/js/sidebarmenu.js' %}"></script>
+  <script src="{% static 'assets/js/app.min.js' %}"></script>
+  <script src="{% static 'assets/libs/apexcharts/dist/apexcharts.min.js' %}"></script>
+  <script src="{% static 'assets/libs/simplebar/dist/simplebar.js' %}"></script>
+  <script src="{% static 'assets/js/dashboard.js' %}"></script>
+  <!-- solar icons -->
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Camera Details - Camera Rental</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+  <!-- Simple Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="/"><i class="fas fa-camera me-2"></i>Camera Rental</a>
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href=index><i class="fas fa-user me-1"></i>Profile</a>
+        <a class="nav-link" href="logout"><i class="fas fa-sign-out-alt me-1"></i>Logout</a>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- Header Section -->
+  <div class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 text-center">
+        <h1 class="display-4 fw-bold text-primary mb-4">Camera Inventory</h1>
+        <p class="lead">Browse available cameras for rental. Total cameras: {{ cameras|length|default:"0" }}.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cameras List Table -->
+  <div class="container mb-5">
+    <div class="row">
+      <div class="col-12">
+        <h2 class="h4 mb-3">Available Cameras</h2>
+        <div class="table-responsive">
+          <table class="table table-striped table-hover">
+            <thead class="table-dark">
+              <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Model</th>
+                <th>Rental Price (per day)</th>
+                <th>Availability</th>
+                <th>Description</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for camera in cameras %}
+              <tr>
+                <td>
+                  {% if camera.image %}
+                    <img src="{{ camera.image.url }}" alt="{{ camera.name }}" class="img-thumbnail" style="width: 60px; height: 60px; object-fit: cover;">
+                  {% else %}
+                    <span class="text-muted">No Image</span>
+                  {% endif %}
+                </td>
+                <td>{{ camera.name }}</td>
+                <td>{{ camera.model }}</td>
+                <td>${{ camera.rental_price }}</td>
+                <td>
+                  {% if camera.availability %}
+                    <span class="badge bg-success">Available</span>
+                  {% else %}
+                    <span class="badge bg-danger">Rented</span>
+                  {% endif %}
+                </td>
+                <td>{{ camera.description|truncatewords:10 }}</td>
+                <td>
+                  <a href="#" class="btn btn-sm btn-outline-primary"><i class="fas fa-eye"></i> View</a>
+                  <a href="#" class="btn btn-sm btn-outline-success ms-1"><i class="fas fa-calendar-check"></i> Rent</a>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="7" class="text-center text-muted">No cameras available yet.</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% if cameras %}
+        <div class="text-end mt-3">
+          <a href="#" class="btn btn-primary">Rent a Camera</a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Footer -->
+  <footer class="bg-dark text-white py-4 mt-auto">
+    <div class="container text-center">
+      <p>&copy; 2024 Camera Rental. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

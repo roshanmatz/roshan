@@ -1,0 +1,100 @@
+<html>
+<head>
+    <title>All Booking Records (Admin)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #000000, #004d00, #ffffff); /* Black to green to white gradient */
+            color: #fff; /* White text for body elements */
+        }
+        h2 {
+            text-align: center;
+            color: #fff; /* White text for heading */
+        }
+        table {
+            border-collapse: collapse;
+            width: 90%;
+            margin: 30px auto;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            background-color: #fff; /* White table background */
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+            color: #333; /* Dark text for table cells (fixes visibility) */
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        select {
+            padding: 5px;
+        }
+        button {
+            padding: 5px 10px;
+            margin-top: 5px;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h2>All User Booking Details</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <table>
+            <tr>
+                <th>Username</th>
+                <th>Name</th>
+                <th>Camera Name</th>
+                <th>Camera Price</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Total Amount</th>
+                <th>Status</th>
+                <th>Whether Cancellation Requested or Not</th>
+                <th>Cancellation</th>
+            </tr>
+
+            {% for i in r %}
+            <tr>
+                <td>{{ i.username }}</td>
+                <td>{{ i.name }}</td>
+                <td>{{ i.cam_name }}</td>
+                <td>{{ i.cam_price }}</td>
+                <td>{{ i.email }}</td>
+                <td>{{ i.phone }}</td>
+                <td>{{ i.total }}</td>
+                <td>
+                    <select name="status_{{ i.id }}">
+                        <option value="Processing" {% if i.status == 'Processing' %}selected{% endif %}>Processing</option>
+                        <option value="Shipped" {% if i.status == 'Shipped' %}selected{% endif %}>Shipped</option>
+                        <option value="Delivered" {% if i.status == 'Delivered' %}selected{% endif %}>Delivered</option>
+                    </select>
+                </td>
+                <td>{{ i.cancellation_requested|yesno:"Yes,No" }}</td> <!-- Assumes boolean field; blank if not in model -->
+                <td>
+                    <select name="cancellation_{{ i.id }}">
+                        <option value="approved" {% if i.cancellation_status == 'approved' %}selected{% endif %}>1. approved</option>
+                        <option value="not approved" {% if i.cancellation_status == 'not approved' %}selected{% endif %}>2. not approved</option>
+                    </select>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        <div style="text-align:center; margin-top: 20px;">
+            <button type="submit">Update Status</button>
+        </div>
+    </form>
+</body>
+</html>

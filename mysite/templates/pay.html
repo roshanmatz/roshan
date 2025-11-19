@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment - Django App</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #004d00 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 20px;
+            color: #004d00;
+            font-size: 28px;
+        }
+        p {
+            margin-bottom: 30px;
+            color: #666;
+            font-size: 16px;
+        }
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        form {
+            margin-top: 20px;
+        }
+        /* Razorpay button styling (customized via data attributes) */
+        .razorpay-payment-button {
+            background: #004d00 !important;
+            color: #fff !important;
+            border: none !important;
+            padding: 15px 30px !important;
+            font-size: 18px !important;
+            border-radius: 8px !important;
+            cursor: pointer !important;
+            transition: background 0.3s ease !important;
+        }
+        .razorpay-payment-button:hover {
+            background: #003300 !important;
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="https://example.com/your_logo.jpg" alt="Logo" class="logo">
+        <h1>Complete Your Payment</h1>
+        <p>You're about to make a secure payment of ₹{{r1}} for your order. Click the button below to proceed with Razorpay.</p>
+        <form action="/success" method="POST">
+            {% csrf_token %}
+            <script
+                src="https://checkout.razorpay.com/v1/checkout.js"
+                data-key="rzp_test_SROSnyInFv81S4"
+                data-amount="{{r}}"
+                data-currency="INR"
+                data-order_id="{{payment.id}}"
+                data-buttontext="Pay ₹{{r1}} Now"
+                data-name="Django Payment"
+                data-description="Secure test payment for your order"
+                data-image="https://example.com/your_logo.jpg"
+                data-prefill.name="Gaurav Kumar"
+                data-prefill.email="django@test.com"
+                data-theme.color="#004d00"
+            ></script>
+            <input type="hidden" custom="Hidden Element" name="hidden">
+        </form>
+        <div class="footer">
+            <p>Powered by Razorpay | Secure & Trusted</p>
+        </div>
+    </div>
+</body>
+</html>
